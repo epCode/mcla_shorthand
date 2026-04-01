@@ -49,13 +49,13 @@ core.register_on_mods_loaded(function()
   for name,def in pairs(allents) do
     if def.on_punch then
       local original_punch = def.on_punch
-      core.registered_entities[name].on_punch = function(self, hitter, tflp, tool_capabilities, dir)
+      core.registered_entities[name].on_punch = function(self, hitter, tflp, tool_capabilities, dir, damage)
         local is_player = hitter and hitter:is_player()
         local hitter_playername = is_player and hitter:get_player_name()
         if hitter_playername and hitter_playername ~= "" then
           if not mcla_shorthand.interaction_reaches_punched_object(hitter) then return end
         end
-        original_punch(self, hitter, tflp, tool_capabilities, dir)
+        original_punch(self, hitter, tflp, tool_capabilities, dir, damage)
       end
     end
   end
