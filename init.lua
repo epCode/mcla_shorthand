@@ -40,7 +40,7 @@ local original_function = core.register_on_punchplayer
 function core.register_on_punchplayer(func)
 	original_function(function(player, hitter, time_from_last_punch, tool_capabilities, dir, damage)
 		if not mcla_shorthand.interaction_reaches_punched_object(hitter) then return true end
-		func(player, hitter, time_from_last_punch, tool_capabilities, dir, damage)
+		 return func(player, hitter, time_from_last_punch, tool_capabilities, dir, damage)
 	end)
 end
 
